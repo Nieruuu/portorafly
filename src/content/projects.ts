@@ -51,7 +51,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pos-inventory', title: 'POS Inventory', category: 'Aplikasi ritel · Rafly Helm',
-    description: 'Saya membangun sistem POS dan inventaris untuk Rafly Helm dengan integrasi AI dan otomatisasi workflow melalui n8n. Dashboard owner merangkum omzet, laba, transaksi, dan stok untuk membantu operasional toko.',
+    description: 'Saya membangun sistem POS dan inventaris untuk Rafly Helm dengan integrasi AI Gemini dan otomatisasi workflow melalui n8n. Dashboard owner merangkum omzet, laba, transaksi, dan stok untuk membantu operasional toko.',
     skills: ['laravel', 'livewire', 'tailwind', 'mysql'], tags: ['Flux UI', 'AI integration', 'n8n automation'], color: '#F1D884', visibility: 'public',
     image: posInventory, imageAlt: 'Dashboard owner POS Rafly Helm dengan ringkasan omzet, laba, transaksi, stok, dan menu cepat',
     details: [
