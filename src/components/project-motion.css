@@ -131,25 +131,8 @@
   position: absolute; top: 13%; right: 14%; width: 15%; aspect-ratio: 1;
   border-radius: 50%; background: white; box-shadow: 0 0 8px #9ceeff;
 }
-.receipt-printer {
-  width: min(65%, 235px); position: relative; transform: rotate(-4deg);
-  filter: drop-shadow(2px 6px 6px #584a2435);
-}
-.receipt-printer::before {
-  content: ''; position: absolute; z-index: 1; inset: -7px -4% auto;
-  height: 9px; border-radius: 6px; background: #4d4739; box-shadow: 0 -3px 0 #a78e59;
-}
-.receipt-feed { overflow: hidden; }
-.receipt-feed .gallery-receipt {
-  width: 100%; max-width: none; padding: 14% 12%; transform: none;
-  clip-path: polygon(0 0,100% 0,100% 100%,96% 98%,92% 100%,88% 98%,84% 100%,
-    80% 98%,76% 100%,72% 98%,68% 100%,64% 98%,60% 100%,56% 98%,52% 100%,
-    48% 98%,44% 100%,40% 98%,36% 100%,32% 98%,28% 100%,24% 98%,20% 100%,
-    16% 98%,12% 100%,8% 98%,4% 100%,0 98%);
-}
 @container (max-height: 155px) {
   .review-sheet, .editor-page { width: 16%; max-width: 58px; padding: 2%; }
-  .receipt-printer { scale: .56; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -181,7 +164,6 @@
   .scene-accent { translate: calc(var(--slide-travel, 0) * 8px) calc(var(--slide-travel, 0) * -5px); }
   .review-sheet { rotate: calc(8deg + var(--slide-travel, 0) * 6deg); }
   .editor-page { rotate: calc(-7deg - var(--slide-travel, 0) * 5deg); }
-  .receipt-printer { rotate: calc(var(--slide-travel, 0) * 4deg); }
   .birthday-map { rotate: calc(var(--slide-travel, 0) * -5deg); }
   .deploy-wire::after {
     content: ''; position: absolute; top: -2px; left: calc(50% + var(--slide-travel, 0) * 46%);
@@ -210,7 +192,6 @@
     .topup-crystal { animation: crystal-arrival .52s .32s var(--settle) both; }
     .topup-crystal svg { animation: crystal-shine .82s .5s ease-out both; }
     .topup-crystal i { animation: crystal-glint .56s .78s ease-out both; }
-    .receipt-feed .gallery-receipt { animation: print-receipt 1s cubic-bezier(.22,.7,.25,1) both; }
     .birthday-map { animation: unfold-map .78s var(--settle) both; }
     .map-house { animation: build-house .52s .25s var(--settle) both; transform-origin: center bottom; }
     .house-coral { animation-delay: .39s; }
@@ -245,7 +226,6 @@
     100% { transform: none; filter: drop-shadow(0 0 8px #41b9ff75); }
   }
   @keyframes crystal-glint { from { opacity: 0; scale: .2; } to { opacity: 1; scale: 1; } }
-  @keyframes print-receipt { 0% { translate: 0 -95%; } 52%, 63% { translate: 0 -34%; } 100% { translate: 0 0; } }
   @keyframes unfold-map { from { transform: perspective(600px) rotateX(48deg) rotate(7deg) scale(.84); } }
   @keyframes build-house { 0% { scale: .8 0; } 75% { scale: 1 1.08; } 100% { scale: 1; } }
 }

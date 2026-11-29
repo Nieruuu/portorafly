@@ -5,6 +5,7 @@ import revishit from '../../assets/projects/revishit.webp';
 import genz from '../../assets/projects/genz.webp';
 import phoenixSpace from '../../assets/projects/phoenix-space.webp';
 import codachop from '../../assets/projects/codachop.webp';
+import posInventory from '../../assets/projects/pos-inventory.webp';
 
 export interface Project {
   id: string; title: string; category: string; description: string;
@@ -50,9 +51,16 @@ export const projects: Project[] = [
   },
   {
     id: 'pos-inventory', title: 'POS Inventory', category: 'Aplikasi ritel · Rafly Helm',
-    description: 'Saya membangun aplikasi kasir untuk Rafly Helm. Kasir dapat mencatat penjualan dan mencetak struk, sementara pemilik toko dapat memantau stok masuk dan keluar.',
-    skills: ['laravel', 'livewire', 'tailwind', 'mysql'], tags: ['Flux UI'], color: '#F1D884', visibility: 'public',
-    details: ['Dibangun dengan Laravel 13, Livewire 4, Tailwind CSS 4, Flux UI, dan MySQL.', 'Modul kasir mencakup pencarian produk, kuantitas, diskon, metode pembayaran, dan pencetakan struk termal.', 'Pemilik toko mengelola produk, kategori, dan pergerakan stok. Kasir memiliki akses untuk mencatat transaksi.', 'Akses repositori bersifat terbatas.'],
+    description: 'Saya membangun sistem POS dan inventaris untuk Rafly Helm dengan integrasi AI dan otomatisasi workflow melalui n8n. Dashboard owner merangkum omzet, laba, transaksi, dan stok untuk membantu operasional toko.',
+    skills: ['laravel', 'livewire', 'tailwind', 'mysql'], tags: ['Flux UI', 'AI integration', 'n8n automation'], color: '#F1D884', visibility: 'public',
+    image: posInventory, imageAlt: 'Dashboard owner POS Rafly Helm dengan ringkasan omzet, laba, transaksi, stok, dan menu cepat',
+    details: [
+      'Dibangun dengan Laravel 13, Livewire 4, Tailwind CSS 4, Flux UI, dan MySQL.',
+      'Sistem POS terintegrasi dengan AI dan n8n automation untuk mendukung otomatisasi alur kerja toko.',
+      'Modul kasir mencakup pencarian produk, kuantitas, diskon, metode pembayaran, dan pencetakan struk termal.',
+      'Dashboard owner menampilkan ringkasan omzet, laba, transaksi, dan stok. Pemilik juga mengelola produk, kategori, serta pergerakan stok.',
+      'Akses repositori bersifat terbatas.',
+    ],
   },
   {
     id: 'komplek-hari-bahagia', title: 'Website Ucapan Ulang Tahun', category: 'Permainan web 3D',
