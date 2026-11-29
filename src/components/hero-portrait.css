@@ -1,0 +1,23 @@
+.hero-portrait {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 45%;
+  width: min(44%, 250px);
+  height: 70%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  object-position: center 31%;
+  border-radius: 48% 48% 10px 10px;
+  box-shadow: 0 16px 30px #25272233;
+  pointer-events: none;
+}
+.scene-shell { z-index: 1; }
+.art-caption { z-index: 2; }
+
+@media (max-width: 600px) {
+  .hero-portrait {
+    width: min(44%, 190px);
+    height: 70%;
+  }
+}

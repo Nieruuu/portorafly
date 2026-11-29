@@ -91,7 +91,7 @@ export default function App() {
       const hero = document.querySelector('#hero');
       hero?.classList.add('hero-journey');
       const timeline = gsap.timeline({
-        onUpdate: () => window.dispatchEvent(new CustomEvent('portfolio:hero-progress', { detail: ScrollTrigger.getById('hero-journey')?.animation?.progress() ?? 0 })),
+        onUpdate: () => window.dispatchEvent(new CustomEvent('portfolio:hero-progress', { detail: timeline.progress() })),
         scrollTrigger: {
         id: 'hero-journey', trigger: hero, start: 'top 88px', end: () => `+=${innerHeight * 0.85}`,
         pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 10,
@@ -101,6 +101,17 @@ export default function App() {
         .to('.hero-art', { x: -30, scale: 1.08, duration: 1, ease: 'none' }, 0)
         .to('.hero-footer', { autoAlpha: 0, duration: 0.2 }, 0);
       return () => hero?.classList.remove('hero-journey');
+    });
+    media.add('(max-width: 899px) and (prefers-reduced-motion: no-preference), (max-height: 699px) and (prefers-reduced-motion: no-preference)', () => {
+      const timeline = gsap.timeline({
+        onUpdate: () => window.dispatchEvent(new CustomEvent('portfolio:hero-progress', { detail: timeline.progress() })),
+        scrollTrigger: {
+          id: 'hero-journey-responsive', trigger: '#hero', start: 'top 88px', end: () => `+=${innerHeight * 0.85}`,
+          pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 10,
+        },
+      });
+      timeline.to('.hero-art', { y: -22, scale: 1.035, duration: 1, ease: 'none' }, 0);
+      return () => window.dispatchEvent(new CustomEvent('portfolio:hero-progress', { detail: 0 }));
     });
     const refresh = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => { cancelAnimationFrame(refresh); media.revert(); };

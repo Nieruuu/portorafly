@@ -73,8 +73,8 @@ function ClayBadge({ skill, index, count }: { skill: Skill; index: number; count
   }, [skill.path]);
   useEffect(() => () => geometries.forEach(geometry => geometry.dispose()), [geometries]);
   const angle = (index / count) * Math.PI * 2 + 0.25;
-  const x = Math.cos(angle) * 1.72;
-  const y = Math.sin(angle) * 1.82 + 0.15;
+  const x = Math.cos(angle) * 2.05;
+  const y = Math.sin(angle) * 2.15 + 0.15;
   return <group position={[x, y, Math.sin(index * 2) * 0.3]} rotation={[0.12, (index % 2 ? -1 : 1) * 0.24, Math.sin(index * 3) * 0.15]}>
     <group ref={floating}>
     <RoundedBox args={[1.28, 1.28, 0.43]} radius={0.23} smoothness={4}>
@@ -96,23 +96,28 @@ function Installation() {
     const group = installation.current;
     if (!group) return;
     const media = gsap.matchMedia();
-    media.add('(min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       // Share the DOM hero's playhead: a lazily mounted scene must not create
       // a second ScrollTrigger against an element that is already pinned.
       const journey = gsap.timeline({ paused: true, onUpdate: invalidate });
+      const finalBadgePositions = [
+        [-2.65, 1.55], [0, 2.68], [2.15, 1.93],
+        [-2.45, -0.3], [2.65, 0.32], [-2.45, -1.86], [2.65, -1.24],
+      ] as const;
       journey.to(group.rotation, { y: 0.58, z: -0.12, duration: 1, ease: 'none' }, 0)
         .to(group.position, { y: 0.2, duration: 1, ease: 'none' }, 0);
       group.children.slice(0, featured.length).forEach((badge, i) => {
+        const [x, y] = finalBadgePositions[i] ?? [0, 0];
         journey.to(badge.position, {
-          x: (i % 3 - 1) * 1.65, y: (1 - Math.floor(i / 3)) * 1.65,
-          z: Math.sin(i) * 0.5, duration: 0.85, ease: 'power1.inOut',
+          x, y,
+          z: Math.sin(i) * 0.12, duration: 0.85, ease: 'power1.inOut',
         }, 0.1);
         journey.to(badge.rotation, { z: (i % 2 ? -1 : 1) * 0.12, y: -0.18, duration: 0.85 }, 0.1);
       });
       const ring = group.children[featured.length + 1];
       if (ring) journey.to(ring.scale, { x: 1.28, y: 1.28, z: 1.28, duration: 1 }, 0);
       const sync = (event?: Event) => {
-        const progress = event ? (event as CustomEvent<number>).detail : ScrollTrigger.getById('hero-journey')?.animation?.progress() ?? 0;
+        const progress = event ? (event as CustomEvent<number>).detail : (ScrollTrigger.getById('hero-journey') ?? ScrollTrigger.getById('hero-journey-responsive'))?.animation?.progress() ?? 0;
         journey.progress(progress);
         invalidate();
       };
