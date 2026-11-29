@@ -112,4 +112,17 @@ export const projects: Project[] = [
       'Rancangan ini berupa prototype interaktif Figma, bukan sistem transaksi aktif.',
     ],
   },
+  {
+    id: 'school-attendance-app', title: 'Aplikasi Absensi SMKN 34', category: 'Prototype aplikasi mobile · pendidikan', color: '#A9D8F2',
+    description: 'Prototype aplikasi mobile absensi untuk siswa SMKN 34 Jakarta. Desain ini menyatukan akses kehadiran, pemindaian barcode, jadwal pelajaran, pengajuan surat, dan informasi akademik.',
+    skills: [], tags: ['Figma', 'UI/UX', 'Aplikasi mobile'], visibility: 'public',
+    live: 'https://www.figma.com/proto/Dov1pZwIjE4ZHPUKWf4deV/Project_IMK?node-id=3-15&p=f&t=hGg6GJkI96GiLEp4-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A15',
+    liveLabel: 'Lihat prototype',
+    details: [
+      'Layar login menyediakan akses username dan password untuk siswa.',
+      'Dashboard merangkum pelajaran hari ini, berita akademik, dan pintasan ke kehadiran, pengajuan surat, bimbingan konseling, serta kalender akademik.',
+      'Alur barcode menampilkan pemindai untuk proses absensi.',
+      'Proyek ini berupa prototype rancangan aplikasi mobile di Figma.',
+    ],
+  },
 ];

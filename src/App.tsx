@@ -7,6 +7,7 @@ import { skills } from './content/skills';
 import { HeroVisual } from './components/HeroVisual';
 import { ProjectGallery } from './components/ProjectGallery';
 import { ProjectSiteLink } from './components/ProjectSiteLink';
+import { AttendancePreview } from './components/AttendancePreview';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { SkillsWorkbench } from './components/SkillsWorkbench';
 import { AboutSection, ContactSection } from './components/ProfileSections';
@@ -22,6 +23,7 @@ function Arrow({ diagonal = false }: { diagonal?: boolean }) {
 
 function ProjectVisual({ project }: { project: Project }) {
   if (project.image) return <img src={project.image} alt={project.imageAlt} loading="lazy" width="1200" height="750" />;
+  if (project.id === 'school-attendance-app') return <AttendancePreview />;
   if (project.id === 'komplek-hari-bahagia') return <NeighborhoodPreview />;
   return <div className="revishit-visual" aria-label="Ringkasan alur aplikasi Revishit">
     <div className="rev-brand">revishit</div>

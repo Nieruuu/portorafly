@@ -192,6 +192,9 @@
     .topup-crystal { animation: crystal-arrival .52s .32s var(--settle) both; }
     .topup-crystal svg { animation: crystal-shine .82s .5s ease-out both; }
     .topup-crystal i { animation: crystal-glint .56s .78s ease-out both; }
+    .attendance-phone { animation: attendance-arrival .62s var(--settle) both; }
+    .attendance-home { animation-delay: .12s; }
+    .attendance-scan { animation-delay: .24s; }
     .birthday-map { animation: unfold-map .78s var(--settle) both; }
     .map-house { animation: build-house .52s .25s var(--settle) both; transform-origin: center bottom; }
     .house-coral { animation-delay: .39s; }
@@ -226,6 +229,16 @@
     100% { transform: none; filter: drop-shadow(0 0 8px #41b9ff75); }
   }
   @keyframes crystal-glint { from { opacity: 0; scale: .2; } to { opacity: 1; scale: 1; } }
+  @keyframes attendance-arrival {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--attendance-offset) + 18px)) scale(.92) rotate(var(--attendance-angle));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(var(--attendance-offset)) scale(1) rotate(var(--attendance-angle));
+    }
+  }
   @keyframes unfold-map { from { transform: perspective(600px) rotateX(48deg) rotate(7deg) scale(.84); } }
   @keyframes build-house { 0% { scale: .8 0; } 75% { scale: 1 1.08; } 100% { scale: 1; } }
 }
