@@ -4,11 +4,12 @@ import blog from '../../assets/projects/laravelblog.webp';
 import revishit from '../../assets/projects/revishit.webp';
 import genz from '../../assets/projects/genz.webp';
 import phoenixSpace from '../../assets/projects/phoenix-space.webp';
+import codachop from '../../assets/projects/codachop.webp';
 
 export interface Project {
   id: string; title: string; category: string; description: string;
   skills: string[]; tags?: string[]; color: string;
-  image?: string; imageAlt?: string; github?: string; live?: string;
+  image?: string; imageAlt?: string; github?: string; live?: string; liveLabel?: string;
   visibility: 'public' | 'confidential' | 'pending';
   details: string[];
 }
@@ -86,6 +87,21 @@ export const projects: Project[] = [
       'Bagian layanan menyorot makanan dan minuman, harga terjangkau, serta ruang yang nyaman dan bersih.',
       'Daftar harga dan form masukan memberi pengunjung gambaran layanan dan cara menyampaikan feedback.',
       'Sumber proyek menggunakan HTML, CSS, JavaScript, dan PHP.',
+    ],
+  },
+  {
+    id: 'codachop-ui', title: 'CodaChop Top-Up Store', category: 'Prototype UI/UX · game top-up', color: '#BFC9F6',
+    description: 'Prototype CodaChop mengadaptasi pengalaman top-up game ala Codashop dengan identitas visual sendiri. Pengunjung dapat menjelajahi kategori game dan pilihan skin/item dari satu halaman.',
+    skills: [], tags: ['Figma', 'UI/UX', 'Prototype interaktif'], visibility: 'public',
+    live: 'https://www.figma.com/proto/qTl72iS4cTZROCdcn5d9c5/style-guide?node-id=5-32&p=f&t=RxaTzcxkx5JcoegQ-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=5%3A32',
+    liveLabel: 'Lihat prototype', image: codachop,
+    imageAlt: 'Beranda CodaChop dengan katalog game top-up, tombol login, dan kartu item game',
+    details: [
+      'Hero memperkenalkan layanan top-up dan menyediakan pintasan Explore.',
+      'Kategori game mengarahkan perhatian ke katalog Popular Skins/Item.',
+      'Kartu item menampilkan karakter, nominal, dan tombol beli sebagai bagian dari alur belanja visual.',
+      'Prototype menampilkan navigasi Game, Account, Help, serta kontrol Login dan Sign in.',
+      'Rancangan ini berupa prototype interaktif Figma, bukan sistem transaksi aktif.',
     ],
   },
 ];

@@ -33,6 +33,17 @@ export function ProjectMotionAccent({ projectId }: { projectId: string }) {
         <img src={phoenixMark} alt="" />
         <i />
       </div>;
+    case 'codachop-ui':
+      return <div className="scene-accent topup-crystal" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M12 5h24l10 13-22 26L2 18 12 5Z" fill="#62DFFF" />
+          <path d="M12 5 7 18h17L20 5h-8Z" fill="#C7F5FF" />
+          <path d="M20 5 24 18h17L36 5H20Z" fill="#8973FF" />
+          <path d="M7 18 24 44V18H7Z" fill="#38A7FF" />
+          <path d="M24 18v26l17-26H24Z" fill="#6749DE" />
+        </svg>
+        <i />
+      </div>;
     default:
       return null;
   }
