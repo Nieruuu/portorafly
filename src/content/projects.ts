@@ -2,6 +2,7 @@ import taxmap from '../../assets/projects/taxmap.webp';
 import automation from '../../assets/projects/automation.webp';
 import blog from '../../assets/projects/laravelblog.webp';
 import revishit from '../../assets/projects/revishit.webp';
+import genz from '../../assets/projects/genz.webp';
 
 export interface Project {
   id: string; title: string; category: string; description: string;
@@ -60,6 +61,18 @@ export const projects: Project[] = [
       'Pemain dapat memakai keyboard di komputer atau joystick sentuh di ponsel. Peta menunjukkan tujuan berikutnya.',
       'Three.js dan React Three Fiber menampilkan lingkungan 3D dengan siklus siang dan malam. Lampu jalan dan rumah menyala saat sore.',
       'Antarmuka dan alur permainan ditulis dengan React dan TypeScript. Vite menghasilkan situs statis yang bisa dimainkan langsung di browser.',
+    ],
+  },
+  {
+    id: 'genz-genshin-guide', title: 'Genz: Genshin Guide', category: 'Website panduan game', color: '#B7D6E7',
+    description: 'Genz merangkum panduan pemula Genshin Impact dalam satu halaman, mulai dari eksplorasi, karakter, elemen, dan artefak hingga informasi region.',
+    skills: ['html', 'css', 'javascript'], visibility: 'public', live: 'https://genshin-guide-beta.vercel.app/',
+    image: genz, imageAlt: 'Tangkapan layar situs Genz dengan panduan Genshin Impact berbahasa Indonesia',
+    details: [
+      'Navigasi Beranda, Guide, dan Region membawa pengunjung ke bagian terkait dengan smooth scroll.',
+      'Bagian panduan menjelaskan eksplorasi dunia terbuka, pengembangan karakter, reaksi elemen, dan pemilihan artefak.',
+      'Kartu bergambar memperkenalkan Liyue, Mondstadt, Inazuma, dan Sumeru.',
+      'Situs dibuat sebagai halaman statis dengan HTML, CSS, dan JavaScript.',
     ],
   },
 ];

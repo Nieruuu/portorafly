@@ -69,6 +69,28 @@
 .editor-page { left: 5%; bottom: 6%; rotate: -7deg; }
 .editor-page b { font: 600 clamp(15px, 4.5cqw, 26px)/1 Georgia, serif; color: #724632; }
 .editor-page i { background: #bc9c84; }
+.guide-compass {
+  right: 7%; bottom: 8%;
+  width: clamp(38px, 10cqw, 62px); aspect-ratio: 1;
+  display: grid; place-items: center;
+  border: 1px solid #ffffffa6; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #405b82ee, #15233deF 72%);
+  box-shadow: 0 4px 14px #101a3a7a;
+}
+.guide-compass::before {
+  content: ''; position: absolute; inset: 6px;
+  border: 1px solid #ffffff68; border-radius: 50%;
+}
+.guide-compass span {
+  position: absolute; bottom: 9%; color: #ffe0a0;
+  font-size: clamp(5px, 1.35cqw, 8px); font-weight: 700; letter-spacing: .08em;
+}
+.guide-needle {
+  position: absolute; top: 17%; width: 20%; height: 48%;
+  background: linear-gradient(#ffd078 0 48%, #c4e1f2 52%);
+  clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%);
+  transform: rotate(24deg); transform-origin: 50% 76%;
+}
 .receipt-printer {
   width: min(65%, 235px); position: relative; transform: rotate(-4deg);
   filter: drop-shadow(2px 6px 6px #584a2435);
@@ -141,6 +163,8 @@
     .editor-page i { animation: draw-line .24s .24s steps(7, end) both; }
     .editor-page i:nth-of-type(2) { animation-delay: .46s; }
     .editor-page i:nth-of-type(3) { animation-delay: .68s; }
+    .guide-compass { animation: compass-arrival .55s .32s var(--settle) both; }
+    .guide-needle { animation: compass-needle .72s .48s ease-out both; }
     .receipt-feed .gallery-receipt { animation: print-receipt 1s cubic-bezier(.22,.7,.25,1) both; }
     .birthday-map { animation: unfold-map .78s var(--settle) both; }
     .map-house { animation: build-house .52s .25s var(--settle) both; transform-origin: center bottom; }
@@ -161,6 +185,8 @@
   @keyframes pin-drop { 0% { opacity: 0; translate: 0 -125%; } 72% { opacity: 1; translate: 0 8%; } 100% { translate: 0 0; } }
   @keyframes draw-line { from { scale: 0 1; } to { scale: 1 1; } }
   @keyframes node-arrival { from { opacity: 0; scale: .65; } to { opacity: 1; scale: 1; } }
+  @keyframes compass-arrival { from { opacity: 0; scale: .55; } to { opacity: 1; scale: 1; } }
+  @keyframes compass-needle { from { transform: rotate(125deg); } to { transform: rotate(24deg); } }
   @keyframes print-receipt { 0% { translate: 0 -95%; } 52%, 63% { translate: 0 -34%; } 100% { translate: 0 0; } }
   @keyframes unfold-map { from { transform: perspective(600px) rotateX(48deg) rotate(7deg) scale(.84); } }
   @keyframes build-house { 0% { scale: .8 0; } 75% { scale: 1 1.08; } 100% { scale: 1; } }

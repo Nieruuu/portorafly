@@ -22,6 +22,11 @@ export function ProjectMotionAccent({ projectId }: { projectId: string }) {
       return <div className="scene-accent editor-page" aria-hidden="true">
         <b>Aa</b><i /><i /><i />
       </div>;
+    case 'genz-genshin-guide':
+      return <div className="scene-accent guide-compass" aria-hidden="true">
+        <i className="guide-needle" />
+        <span>TEYVAT</span>
+      </div>;
     default:
       return null;
   }
