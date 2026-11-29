@@ -3,6 +3,7 @@ import automation from '../../assets/projects/automation.webp';
 import blog from '../../assets/projects/laravelblog.webp';
 import revishit from '../../assets/projects/revishit.webp';
 import genz from '../../assets/projects/genz.webp';
+import phoenixSpace from '../../assets/projects/phoenix-space.webp';
 
 export interface Project {
   id: string; title: string; category: string; description: string;
@@ -73,6 +74,18 @@ export const projects: Project[] = [
       'Bagian panduan menjelaskan eksplorasi dunia terbuka, pengembangan karakter, reaksi elemen, dan pemilihan artefak.',
       'Kartu bergambar memperkenalkan Liyue, Mondstadt, Inazuma, dan Sumeru.',
       'Situs dibuat sebagai halaman statis dengan HTML, CSS, dan JavaScript.',
+    ],
+  },
+  {
+    id: 'phoenix-space', title: 'Phoenix Space', category: 'Company profile · gaming space', color: '#F2A263',
+    description: 'Company profile Phoenix Space memperkenalkan gaming space dan merangkum informasi yang dibutuhkan pengunjung, dari layanan dan daftar harga hingga feedback dan kontak.',
+    skills: ['html', 'css', 'javascript', 'php'], visibility: 'public', live: 'https://warnet-company-profile.vercel.app/',
+    image: phoenixSpace, imageAlt: 'Halaman utama Phoenix Space dengan foto gaming PC dan navigasi layanan',
+    details: [
+      'Navigasi satu halaman menghubungkan bagian Home, About, Services, Price List, Feedback, dan Contact.',
+      'Bagian layanan menyorot makanan dan minuman, harga terjangkau, serta ruang yang nyaman dan bersih.',
+      'Daftar harga dan form masukan memberi pengunjung gambaran layanan dan cara menyampaikan feedback.',
+      'Sumber proyek menggunakan HTML, CSS, JavaScript, dan PHP.',
     ],
   },
 ];

@@ -1,4 +1,5 @@
 import { siPython, siDocker } from 'simple-icons';
+import phoenixMark from '../../assets/projects/phoenix-space-mark.webp';
 
 export function ProjectMotionAccent({ projectId }: { projectId: string }) {
   switch (projectId) {
@@ -26,6 +27,11 @@ export function ProjectMotionAccent({ projectId }: { projectId: string }) {
       return <div className="scene-accent guide-compass" aria-hidden="true">
         <i className="guide-needle" />
         <span>TEYVAT</span>
+      </div>;
+    case 'phoenix-space':
+      return <div className="scene-accent phoenix-emblem" aria-hidden="true">
+        <img src={phoenixMark} alt="" />
+        <i />
       </div>;
     default:
       return null;

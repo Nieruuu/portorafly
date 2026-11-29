@@ -91,6 +91,26 @@
   clip-path: polygon(50% 0, 100% 100%, 50% 76%, 0 100%);
   transform: rotate(24deg); transform-origin: 50% 76%;
 }
+.phoenix-emblem {
+  right: 8%; bottom: 8%;
+  width: clamp(42px, 11cqw, 68px); aspect-ratio: 1;
+  display: grid; place-items: center;
+  border: 1px solid #ffd28a82; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #492235ed, #171525ef 76%);
+  box-shadow: 0 4px 16px #07091085;
+}
+.phoenix-emblem::before {
+  content: ''; position: absolute; inset: -7px;
+  border: 1px solid #ff805e55; border-radius: 50%;
+}
+.phoenix-emblem img {
+  display: block; width: 56%; height: 56%; object-fit: contain;
+  filter: drop-shadow(0 0 6px #ff734780);
+}
+.phoenix-emblem i {
+  position: absolute; top: 9%; right: 13%; width: 14%; aspect-ratio: 1;
+  border-radius: 50%; background: #ffd078; box-shadow: 0 0 10px #ff752a;
+}
 .receipt-printer {
   width: min(65%, 235px); position: relative; transform: rotate(-4deg);
   filter: drop-shadow(2px 6px 6px #584a2435);
@@ -165,6 +185,8 @@
     .editor-page i:nth-of-type(3) { animation-delay: .68s; }
     .guide-compass { animation: compass-arrival .55s .32s var(--settle) both; }
     .guide-needle { animation: compass-needle .72s .48s ease-out both; }
+    .phoenix-emblem { animation: phoenix-arrival .5s .32s var(--settle) both; }
+    .phoenix-emblem img { animation: phoenix-flare .9s .5s ease-in-out both; }
     .receipt-feed .gallery-receipt { animation: print-receipt 1s cubic-bezier(.22,.7,.25,1) both; }
     .birthday-map { animation: unfold-map .78s var(--settle) both; }
     .map-house { animation: build-house .52s .25s var(--settle) both; transform-origin: center bottom; }
@@ -187,6 +209,12 @@
   @keyframes node-arrival { from { opacity: 0; scale: .65; } to { opacity: 1; scale: 1; } }
   @keyframes compass-arrival { from { opacity: 0; scale: .55; } to { opacity: 1; scale: 1; } }
   @keyframes compass-needle { from { transform: rotate(125deg); } to { transform: rotate(24deg); } }
+  @keyframes phoenix-arrival { from { opacity: 0; scale: .55; } to { opacity: 1; scale: 1; } }
+  @keyframes phoenix-flare {
+    0% { transform: translateY(5%) scale(.82); filter: drop-shadow(0 0 0 #ff734700); }
+    60% { transform: translateY(-3%) scale(1.08); filter: drop-shadow(0 0 10px #ff7347b8); }
+    100% { transform: none; filter: drop-shadow(0 0 6px #ff734780); }
+  }
   @keyframes print-receipt { 0% { translate: 0 -95%; } 52%, 63% { translate: 0 -34%; } 100% { translate: 0 0; } }
   @keyframes unfold-map { from { transform: perspective(600px) rotateX(48deg) rotate(7deg) scale(.84); } }
   @keyframes build-house { 0% { scale: .8 0; } 75% { scale: 1 1.08; } 100% { scale: 1; } }
