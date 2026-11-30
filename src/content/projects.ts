@@ -6,6 +6,7 @@ import genz from '../../assets/projects/genz.webp';
 import phoenixSpace from '../../assets/projects/phoenix-space.webp';
 import codachop from '../../assets/projects/codachop.webp';
 import posInventory from '../../assets/projects/pos-inventory.webp';
+import komplekHariBahagia from '../../assets/projects/komplek-hari-bahagia.webp';
 
 export interface Project {
   id: string; title: string; category: string; description: string;
@@ -67,6 +68,7 @@ export const projects: Project[] = [
     description: 'Permainan eksplorasi untuk menyampaikan ucapan ulang tahun. Pemain menyusuri dua kampung di tepi sungai, berbincang dengan warga, lalu membuka hadiah dan surat digital.',
     skills: ['react', 'typescript'], tags: ['Three.js', 'React Three Fiber', 'Vite'],
     color: '#DCEBF1', visibility: 'public', live: 'https://hbdepi2.vercel.app/',
+    image: komplekHariBahagia, imageAlt: 'Tangkapan layar permainan 3D Komplek Hari Bahagia dengan karakter Evy dan lingkungan kampung',
     details: [
       'Pemain dapat memakai keyboard di komputer atau joystick sentuh di ponsel. Peta menunjukkan tujuan berikutnya.',
       'Three.js dan React Three Fiber menampilkan lingkungan 3D dengan siklus siang dan malam. Lampu jalan dan rumah menyala saat sore.',
