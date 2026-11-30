@@ -23,12 +23,12 @@ const certificate = (id: string, title: string, issuer: string, date: string, ex
 export const certificates: Certificate[] = [
   { ...certificate('wpu-belajar-laravel', 'Belajar Laravel', 'WPU Course', '29 Oktober 2026', 'jpg'), url: 'https://learn.wpucourse.id/certificate/92EEDTBE' },
   { ...certificate('dicoding-linux-system-administrator', 'Menjadi Linux System Administrator', 'Dicoding', '26 November 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/GRX5035QRZ0M' },
-  { ...certificate('dicoding-jaringan-komputer-pemula', 'Belajar Jaringan Komputer untuk Pemula', 'Dicoding', '13 November 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
-  { ...certificate('dicoding-dasar-dasar-devops', 'Belajar Dasar-Dasar DevOps', 'Dicoding', '4 November 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
-  { ...certificate('dicoding-dasar-ai', 'Belajar Dasar AI', 'Dicoding', '4 Januari 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
+  { ...certificate('dicoding-jaringan-komputer-pemula', 'Belajar Jaringan Komputer untuk Pemula', 'Dicoding', '13 November 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/RVZKMWOMNXD5' },
+  { ...certificate('dicoding-dasar-dasar-devops', 'Belajar Dasar-Dasar DevOps', 'Dicoding', '4 November 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/JLX1K4O1JP72' },
+  { ...certificate('dicoding-dasar-ai', 'Belajar Dasar AI', 'Dicoding', '4 Januari 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/QLZ9NVLMDZ5D' },
   { ...certificate('bnsp-analis-program', 'Analis Program (Program Analyst)', 'BNSP · LSP Universitas Bina Sarana Informatika', '15 September 2025', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
   { ...certificate('iaii-database-systems-expert', 'Expert Database Systems', 'IAII', '16 Juli 2023', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
-  { ...certificate('dicoding-dasar-pemrograman-web', 'Belajar Dasar Pemrograman Web', 'Dicoding', '6 September 2022', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
+  { ...certificate('dicoding-dasar-pemrograman-web', 'Belajar Dasar Pemrograman Web', 'Dicoding', '6 September 2022', 'pdf'), url: 'https://www.dicoding.com/certificates/MEPJE1N8LX3V' },
   { ...certificate('buildwithangga-uiux-figma', 'UI/UX Design Website Design With Figma', 'BuildWithAngga', '11 Juni 2022', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
   { ...certificate('bnsp-teknik-komputer-jaringan', 'Teknik Komputer dan Jaringan · KKNI Level II', 'BNSP · LSP SMK Negeri 1 Jakarta', '31 Mei 2022', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
 ];
