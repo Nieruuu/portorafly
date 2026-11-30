@@ -6,6 +6,7 @@ import { type Project } from './content/projects';
 import { skills } from './content/skills';
 import { HeroVisual } from './components/HeroVisual';
 import { ProjectGallery } from './components/ProjectGallery';
+import { CertificateGallery } from './components/CertificateGallery';
 import { ProjectSiteLink } from './components/ProjectSiteLink';
 import { AttendancePreview } from './components/AttendancePreview';
 import { useMediaQuery } from './hooks/useMediaQuery';
@@ -161,6 +162,7 @@ export default function App() {
       </section>
       <AboutSection />
       <ProjectGallery motion={motion} openProject={setSelectedProject} renderVisual={project => <ProjectVisual project={project} />} />
+      <CertificateGallery />
       <SkillsWorkbench openProject={setSelectedProject} />
       <ContactSection />
     </main>

@@ -87,7 +87,7 @@ export function ProjectGallery({ motion, openProject, renderVisual }: GalleryPro
             </li>
           ))}
         </ol>
-        <a className="gallery-next" href="#skills">Lihat keahlian <span aria-hidden="true">↓</span></a>
+        <a className="gallery-next" href="#certificates">Lihat sertifikat <span aria-hidden="true">↓</span></a>
       </div>
     </section>
   );
