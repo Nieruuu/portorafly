@@ -13,6 +13,7 @@ import { useMediaQuery } from './hooks/useMediaQuery';
 import { SkillsWorkbench } from './components/SkillsWorkbench';
 import { AboutSection, ContactSection } from './components/ProfileSections';
 import { NeighborhoodPreview } from './components/NeighborhoodPreview';
+import { SectionRail } from './components/SectionRail';
 import cvUrl from '../assets/CV-Rafly-Sugiarto.pdf?url';
 import './motion.css';
 import './sections.css';
@@ -62,7 +63,6 @@ function ProjectDialog({ project, close }: { project: Project | null; close: () 
 }
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const motion = !reduced;
@@ -72,7 +72,19 @@ export default function App() {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.hero-copy > *', { y: 18, opacity: 0, stagger: 0.09, duration: 0.7, ease: 'power2.out' });
-      gsap.to('.scroll-progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom bottom', scrub: true } });
+      const reveal = (targets: string, trigger: string) => gsap.from(targets, {
+        y: 34, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out',
+        scrollTrigger: { trigger, start: 'top 78%', once: true },
+      });
+      reveal('#gallery-heading', '#projects');
+      reveal('.certificate-heading > div > *, .certificate-heading > p, .certificate-count', '#certificates');
+      reveal('.workshop-intro > *', '#skills');
+      reveal('.contact-poster-copy > *', '#contact');
+      gsap.set('.certificate-grid > li', { y: 60, opacity: 0, rotation: (i: number) => (i % 3 - 1) * 2.5, transformOrigin: '50% 100%' });
+      ScrollTrigger.batch('.certificate-grid > li', {
+        start: 'top 88%', once: true,
+        onEnter: batch => gsap.to(batch, { y: 0, opacity: 1, rotation: 0, stagger: 0.09, duration: 0.85, ease: 'power3.out', overwrite: true }),
+      });
       gsap.from('.workbench', { y: 38, rotation: 1.5, duration: 0.9, ease: 'power2.out', scrollTrigger: { trigger: '#skills', start: 'top 72%', once: true } });
       gsap.from('.profile-intro > *, .profile-story > p, .profile-experience-heading', {
         y: 28, opacity: 0, stagger: 0.09, duration: 0.75, ease: 'power2.out',
@@ -121,18 +133,15 @@ export default function App() {
     document.documentElement.classList.toggle('calm-motion', !motion);
     return () => document.documentElement.classList.remove('calm-motion');
   }, [motion]);
-  useEffect(() => {
-    if (!menuOpen) return;
-    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenuOpen(false); document.getElementById('menu-button')?.focus(); } };
-    window.addEventListener('keydown', escape);
-    return () => window.removeEventListener('keydown', escape);
-  }, [menuOpen]);
   return <div ref={root} className={motion ? 'motion-on' : 'motion-off'}>
-    <a className="skip-link" href="#main">Lewati ke konten</a><div className="scroll-progress" />
+    <a className="skip-link" href="#main">Lewati ke konten</a>
     <header className="site-header"><a className="wordmark" href="#hero" aria-label={`${site.name}, beranda`}>rafly<span className="wordmark-dot">.</span></a>
-      <button id="menu-button" className="menu-button" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Tutup' : 'Menu'} <span aria-hidden="true">{menuOpen ? '−' : '+'}</span></button>
-      <nav id="site-nav" aria-label="Navigasi utama" className={menuOpen ? 'is-open' : ''}>{site.navigation.map(item => <a key={item.id} href={`#${item.id}`} onClick={() => setMenuOpen(false)}>{item.label}{item.id === 'contact' && <Arrow diagonal />}</a>)}</nav>
+      <nav className="header-actions" aria-label="Aksi cepat">
+        <a className="header-cv" href={cvUrl} download="CV-Rafly-Sugiarto.pdf">Unduh CV</a>
+        <a href="#contact">Hubungi saya <Arrow diagonal /></a>
+      </nav>
     </header>
+    <SectionRail />
     <main id="main">
       <section className="hero wrap" id="hero">
         <div className="hero-copy"><p className="hero-intro">Halo, saya {site.name}<span className="hello-mark" aria-hidden="true">✳</span></p>
