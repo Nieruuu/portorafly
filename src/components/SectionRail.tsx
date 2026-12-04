@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { site } from '../content/site';
 import './section-rail.css';
 
@@ -12,7 +12,6 @@ const icons: Record<string, ReactNode> = {
 };
 
 const sections = [{ id: 'hero', label: 'Beranda' }, ...site.navigation];
-const RING = 2 * Math.PI * 19;
 
 /** The scroll range a section really occupies: a pinned section's spacer, otherwise the section itself. */
 function extent(element: HTMLElement) {
@@ -42,10 +41,8 @@ export function SectionRail() {
         return Math.min(1, Math.max(0, (marker - box.top) / Math.max(box.height, 1)));
       });
       if (atEnd) current = sections.length - 1;
-      progress.forEach((value, index) => element.style.setProperty(`--p${index}`, (atEnd || index < current ? 1 : value).toFixed(3)));
       const fill = atEnd ? 1 : (current + progress[current]) / (sections.length - 1);
       element.style.setProperty('--rail-fill', Math.min(1, fill).toFixed(4));
-      element.style.setProperty('--page', (scrollable > 0 ? scrollY / scrollable : 0).toFixed(4));
       element.dataset.percent = String(Math.round((scrollable > 0 ? scrollY / scrollable : 0) * 100));
       setActive(current);
     };
@@ -63,23 +60,18 @@ export function SectionRail() {
     };
   }, []);
 
-  return <nav ref={rail} className="section-rail" aria-label="Navigasi section" style={{ '--count': sections.length } as CSSProperties}>
+  return <nav ref={rail} className="section-rail" aria-label="Navigasi section">
     <ol>
       <li className="rail-track" aria-hidden="true"><span /></li>
       {sections.map((section, index) => {
         const state = index === active ? 'active' : index < active ? 'passed' : 'upcoming';
-        return <li key={section.id} className={`rail-item is-${state}`} style={{ '--progress': `var(--p${index}, 0)` } as CSSProperties}>
+        return <li key={section.id} className={`rail-item is-${state}`}>
           <a href={`#${section.id}`} aria-current={index === active ? 'location' : undefined}>
-            <svg className="rail-ring" viewBox="0 0 44 44" aria-hidden="true">
-              <circle cx="22" cy="22" r="19" />
-              <circle cx="22" cy="22" r="19" style={{ strokeDasharray: RING }} />
-            </svg>
             <svg className="rail-icon" viewBox="0 0 24 24" aria-hidden="true">{icons[section.id]}</svg>
             <span className="rail-label"><span className="rail-index" aria-hidden="true">{String(index).padStart(2, '0')}</span>{section.label}</span>
           </a>
         </li>;
       })}
     </ol>
-    <span className="rail-percent" aria-hidden="true" />
   </nav>;
 }
