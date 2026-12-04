@@ -117,7 +117,7 @@ function Installation() {
       const ring = group.children[featured.length + 1];
       if (ring) journey.to(ring.scale, { x: 1.28, y: 1.28, z: 1.28, duration: 1 }, 0);
       const sync = (event?: Event) => {
-        const progress = event ? (event as CustomEvent<number>).detail : (ScrollTrigger.getById('hero-journey') ?? ScrollTrigger.getById('hero-journey-responsive'))?.animation?.progress() ?? 0;
+        const progress = event ? (event as CustomEvent<number>).detail : ScrollTrigger.getById('hero-journey')?.animation?.progress() ?? 0;
         journey.progress(progress);
         invalidate();
       };

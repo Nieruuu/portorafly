@@ -116,15 +116,13 @@ export default function App() {
       return () => hero?.classList.remove('hero-journey');
     });
     media.add('(max-width: 899px) and (prefers-reduced-motion: no-preference), (max-height: 699px) and (prefers-reduced-motion: no-preference)', () => {
-      const timeline = gsap.timeline({
-        onUpdate: () => window.dispatchEvent(new CustomEvent('portfolio:hero-progress', { detail: timeline.progress() })),
-        scrollTrigger: {
-          id: 'hero-journey-responsive', trigger: '#hero', start: 'top 88px', end: () => `+=${innerHeight * 0.85}`,
-          pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 10,
-        },
+      // Here the hero is taller than the viewport, so it is never pinned: pinning froze the page
+      // with the portrait half off-screen. The art only drifts with normal scrolling, and the
+      // badges keep their orbit because no hero-progress is sent.
+      gsap.to('.hero-art', {
+        y: -40, ease: 'none',
+        scrollTrigger: { id: 'hero-art-drift', trigger: '.hero-art', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
       });
-      timeline.to('.hero-art', { y: -22, scale: 1.035, duration: 1, ease: 'none' }, 0);
-      return () => window.dispatchEvent(new CustomEvent('portfolio:hero-progress', { detail: 0 }));
     });
     const refresh = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => { cancelAnimationFrame(refresh); media.revert(); };
