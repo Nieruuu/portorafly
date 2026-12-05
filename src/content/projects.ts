@@ -7,6 +7,7 @@ import phoenixSpace from '../../assets/projects/phoenix-space.webp';
 import codachop from '../../assets/projects/codachop.webp';
 import posInventory from '../../assets/projects/pos-inventory.webp';
 import komplekHariBahagia from '../../assets/projects/komplek-hari-bahagia.webp';
+import naystreat from '../../assets/projects/naystreat.webp';
 
 export interface Project {
   id: string; title: string; category: string; description: string;
@@ -97,6 +98,19 @@ export const projects: Project[] = [
       'Bagian layanan menyorot makanan dan minuman, harga terjangkau, serta ruang yang nyaman dan bersih.',
       'Daftar harga dan form masukan memberi pengunjung gambaran layanan dan cara menyampaikan feedback.',
       'Sumber proyek menggunakan HTML, CSS, JavaScript, dan PHP.',
+    ],
+  },
+  {
+    id: 'naystreat', title: 'Nay’s Treats', category: 'Website UMKM · dimsum pre-order', color: '#F2B8C0',
+    description: 'Website untuk Nay’s Treats, usaha dimsum dan hadiah di sekitar UPI Setiabudi, Bandung. Pengunjung dapat melihat menu, menyusun keranjang pre-order, lalu mengirim pesanan langsung lewat WhatsApp.',
+    skills: ['html', 'css', 'javascript'], visibility: 'public', live: 'https://dimsumnay.vercel.app/',
+    github: 'https://github.com/Nieruuu/naystreat',
+    image: naystreat, imageAlt: 'Beranda Nay’s Treats dengan ilustrasi kukusan dimsum dan tombol ORDER di latar merah',
+    details: [
+      'Menu dibagi ke kategori Reguler, Supplier, dan Special melalui tab yang bisa dipakai dengan keyboard.',
+      'Keranjang pre-order tersimpan di localStorage dan menyusun pesan WhatsApp berisi daftar item, total harga, dan lokasi pengambilan.',
+      'Animasi tambah ke keranjang, parallax di hero, efek tilt pada kartu produk, dan carousel testimoni yang bisa di-drag tetap menghormati prefers-reduced-motion.',
+      'Situs dibuat sebagai halaman statis dengan HTML, CSS, dan JavaScript, lalu di-deploy ke Vercel.',
     ],
   },
   {
