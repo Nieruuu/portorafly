@@ -1,6 +1,6 @@
 /* The lower chapters share the portfolio palette, with a different composition per chapter. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.clay-tile-position{position:absolute;width:25%;aspect-ratio:1;z-index:1}
+.clay-tile-position{position:absolute;width:22%;aspect-ratio:1;z-index:1}
 .clay-tile-position .clay-tile{width:100%;height:100%;left:0;top:0;transform:none}
 .badges-drifting .clay-tile{animation:badge-drift 7s ease-in-out infinite;will-change:transform}
 @keyframes badge-drift{0%,100%{transform:translate3d(0,-7px,0) rotate(-5deg) rotateY(-12deg)}50%{transform:translate3d(0,8px,0) rotate(5deg) rotateY(12deg)}}

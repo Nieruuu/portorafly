@@ -74,10 +74,10 @@ function placementOf(element: HTMLElement, within: HTMLElement): ScreenPlacement
   return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, width: element.offsetWidth, height: element.offsetHeight, rotations: [['Z', angle]] };
 }
 
-interface HeroTargets { kind: 'scene' | 'static'; badges: ScreenPlacement[]; plinth: ScreenPlacement; flatTiles: HTMLElement[] }
+interface HeroTargets { kind: 'scene' | 'static'; badges: ScreenPlacement[]; flatTiles: HTMLElement[] }
 
 /**
- * Where the hero's own badges and plinth are on screen, or null when the hero picture is not on screen to land on.
+ * Where the hero's own badges are on screen, or null when the hero picture is not on screen to land on.
  * The 3D badges are worked out from the scene's layout, since the scene only starts after the landing.
  */
 function heroTargets(count: number): HeroTargets | null {
@@ -86,13 +86,12 @@ function heroTargets(count: number): HeroTargets | null {
   if (!art || !shell) return null;
   const box = art.getBoundingClientRect();
   if (box.width === 0 || box.top >= innerHeight || box.bottom <= 0) return null;
-  if (art.dataset.badges === 'scene') return { kind: 'scene', ...projectScene(shell.getBoundingClientRect(), count), flatTiles: [] };
+  if (art.dataset.badges === 'scene') return { kind: 'scene', badges: projectScene(shell.getBoundingClientRect(), count), flatTiles: [] };
   const tiles = Array.from(shell.querySelectorAll<HTMLElement>('.clay-tile')).slice(0, count);
-  const plinth = shell.querySelector<HTMLElement>('.static-plinth');
-  if (tiles.length < count || !plinth) return null;
+  if (tiles.length < count) return null;
   // Hold the drift still so the badges land where the flat ones are, then let it carry on after the handover.
   tiles.forEach(tile => { tile.style.animationPlayState = 'paused'; });
-  return { kind: 'static', badges: tiles.map(tile => placementOf(tile, shell)), plinth: placementOf(plinth, shell), flatTiles: tiles };
+  return { kind: 'static', badges: tiles.map(tile => placementOf(tile, shell)), flatTiles: tiles };
 }
 
 interface Flight { element: HTMLElement; start: { x: number; y: number; width: number; height: number; rotation: number }; target: ScreenPlacement; arc: number }
@@ -184,8 +183,8 @@ export function IntroLoader({ onDone }: { onDone: () => void }) {
       // The hero's own badges stay hidden until the intro's badges have landed exactly where they are.
       gsap.set('.hero-art .scene-shell', { opacity: 0 });
 
-      // 1.66 - 2.6: each badge flies in an arc to the place of its twin in the hero, the plinth onto the hero's plinth,
-      // while the page fades in around them. Then the hero's badges take over in the same spots.
+      // 1.66 - 2.6: each badge flies in an arc to the place of its twin in the hero while the plinth sinks away
+      // and the page fades in around them. Then the hero's badges take over in the same spots.
       const exit = landed + 0.3;
       tl.add(() => ctx.add(() => {
         idle?.kill();
@@ -206,11 +205,11 @@ export function IntroLoader({ onDone }: { onDone: () => void }) {
         }
         disposers.push(() => targets.flatTiles.forEach(tile => { tile.style.animationPlayState = ''; }));
 
-        const plinth = q('.intro-plinth')[0] as HTMLElement;
-        const flights: Flight[] = [
-          ...tiles.map((tile, i) => ({ element: tile, rotation: SLOTS[i].rotation * Math.PI / 180, target: targets.badges[i], arc: FLIGHT_ARC_PX })),
-          { element: plinth, rotation: 0, target: targets.plinth, arc: 0 },
-        ].map(({ element, rotation, target, arc }) => {
+        // The hero has no plinth: once the badges take off it sinks and fades, its job done.
+        gsap.to(q('.intro-plinth'), { y: 40, scaleX: 0.8, opacity: 0, duration: 0.5, ease: 'power2.in' });
+        const flights: Flight[] = tiles.map((tile, i) => ({
+          element: tile, rotation: SLOTS[i].rotation * Math.PI / 180, target: targets.badges[i], arc: FLIGHT_ARC_PX,
+        })).map(({ element, rotation, target, arc }) => {
           const box = element.getBoundingClientRect();
           return { element, target, arc, start: { x: box.left + box.width / 2, y: box.top + box.height / 2, width: element.offsetWidth, height: element.offsetHeight, rotation } };
         });
@@ -221,7 +220,7 @@ export function IntroLoader({ onDone }: { onDone: () => void }) {
           drawFlight(flight, 0);
           const progress = { value: 0 };
           gsap.to(progress, {
-            value: 1, duration: FLIGHT_SECONDS, delay: i < tiles.length ? i * FLIGHT_STAGGER : 0, ease: 'power3.inOut',
+            value: 1, duration: FLIGHT_SECONDS, delay: i * FLIGHT_STAGGER, ease: 'power3.inOut',
             onUpdate: () => drawFlight(flight, progress.value),
           });
         });

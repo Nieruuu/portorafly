@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
-import { ExtrudeGeometry, OrthographicCamera, type Group } from 'three';
+import { ExtrudeGeometry, OrthographicCamera, type Group, type Mesh } from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { skills, type Skill } from '../content/skills';
-import { badgeFloat, badgePlacement, BADGE_DEPTH, BADGE_SIZE, INSTALLATION_ROTATION, PLINTH, SCENE_CAMERA_POSITION, SCENE_READY_EVENT, sceneZoom } from './heroHandoff';
+import { badgeFloat, badgePlacement, BADGE_DEPTH, BADGE_SIZE, INSTALLATION_ROTATION, RING, SCENE_CAMERA_POSITION, SCENE_READY_EVENT, sceneZoom } from './heroHandoff';
 gsap.registerPlugin(ScrollTrigger);
 
 function IdleFrames() {
@@ -95,6 +95,7 @@ function ClayBadge({ skill, index, count }: { skill: Skill; index: number; count
 
 function Installation() {
   const installation = useRef<Group>(null);
+  const ring = useRef<Mesh>(null);
   const invalidate = useThree(state => state.invalidate);
   const gl = useThree(state => state.gl);
   const featured = skills.filter(skill => skill.featured);
@@ -106,9 +107,10 @@ function Installation() {
       // Share the DOM hero's playhead: a lazily mounted scene must not create
       // a second ScrollTrigger against an element that is already pinned.
       const journey = gsap.timeline({ paused: true, onUpdate: invalidate });
+      // Two columns either side of the portrait, kept wide so the photo stays clear while scrolling.
       const finalBadgePositions = [
-        [-2.65, 1.55], [0, 2.68], [2.15, 1.93],
-        [-2.45, -0.3], [2.65, 0.32], [-2.45, -1.86], [2.65, -1.24],
+        [-3.0, 1.55], [0, 2.5], [2.5, 1.93],
+        [-2.85, -0.3], [3.0, 0.32], [-2.85, -1.86], [3.0, -1.24],
       ] as const;
       journey.to(group.rotation, { y: 0.58, z: -0.12, duration: 1, ease: 'none' }, 0)
         .to(group.position, { y: 0.2, duration: 1, ease: 'none' }, 0);
@@ -120,8 +122,7 @@ function Installation() {
         }, 0.1);
         journey.to(badge.rotation, { z: (i % 2 ? -1 : 1) * 0.12, y: -0.18, duration: 0.85 }, 0.1);
       });
-      const ring = group.children[featured.length + 1];
-      if (ring) journey.to(ring.scale, { x: 1.28, y: 1.28, z: 1.28, duration: 1 }, 0);
+      if (ring.current) journey.to(ring.current.scale, { x: 1.1, y: 1.1, z: 1.1, duration: 1 }, 0);
       const sync = (event?: Event) => {
         const progress = event ? (event as CustomEvent<number>).detail : ScrollTrigger.getById('hero-journey')?.animation?.progress() ?? 0;
         journey.progress(progress);
@@ -144,8 +145,7 @@ function Installation() {
   }, [gl, invalidate, featured.length]);
   return <group ref={installation} rotation={INSTALLATION_ROTATION}>
     {featured.map((skill, i) => <ClayBadge key={skill.id} skill={skill} index={i} count={featured.length} />)}
-    <mesh position={PLINTH.position}><cylinderGeometry args={[PLINTH.radiusTop, PLINTH.radiusBottom, PLINTH.height, 64]} /><meshStandardMaterial color="#dddcd2" roughness={0.95} /></mesh>
-    <mesh position={[0, 0, -0.7]} rotation={[0.15, 0, 0]}><torusGeometry args={[1.8, 0.035, 8, 80]} /><meshStandardMaterial color="#bfc5b7" roughness={0.8} /></mesh>
+    <mesh ref={ring} position={RING.position} rotation={RING.rotation}><torusGeometry args={[RING.radius, RING.tube, 8, 96]} /><meshStandardMaterial color="#bfc5b7" roughness={0.8} /></mesh>
   </group>;
 }
 

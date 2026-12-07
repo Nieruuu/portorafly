@@ -11,16 +11,18 @@ export const INTRO_LANDED_EVENT = 'portfolio:intro-landed';
 export const SCENE_READY_EVENT = 'portfolio:scene-ready';
 
 export const SCENE_CAMERA_POSITION: Vec3 = [0, 0.25, 10];
-export const sceneZoom = (width: number, height: number) => Math.min(width / 5.8, height / 6.5);
+/** Fits the whole orbit, badges included, inside the canvas. */
+export const sceneZoom = (width: number, height: number) => Math.min(width / 7, height / 6.9);
 export const INSTALLATION_ROTATION: Euler = [0.02, -0.18, -0.08];
 export const BADGE_SIZE = 1.28;
 export const BADGE_DEPTH = 0.43;
-export const PLINTH = { position: [0, -2.38, -0.3] as Vec3, radiusTop: 2.15, radiusBottom: 2.22, height: 0.23 };
+/** The orbit line behind the badges; wide enough to keep clear of the portrait in the middle. */
+export const RING = { position: [0, 0.15, -0.7] as Vec3, rotation: [0.15, 0, 0] as Euler, radius: 2.5, tube: 0.035 };
 
 export function badgePlacement(index: number, count: number) {
   const angle = (index / count) * Math.PI * 2 + 0.25;
   return {
-    position: [Math.cos(angle) * 2.05, Math.sin(angle) * 2.15 + 0.15, Math.sin(index * 2) * 0.3] as Vec3,
+    position: [Math.cos(angle) * 2.7, Math.sin(angle) * 2.45 + 0.15, Math.sin(index * 2) * 0.3] as Vec3,
     rotation: [0.12, (index % 2 ? -1 : 1) * 0.24, Math.sin(index * 3) * 0.15] as Euler,
   };
 }
@@ -50,7 +52,7 @@ function rotate([x, y, z]: Vec3, [a, b, c]: Euler): Vec3 {
 /** The same Euler as CSS rotations. Flipping the y axis negates the X and Z angles. */
 const toCss = ([a, b, c]: Euler): CssRotation[] => [['X', -a], ['Y', b], ['Z', -c]];
 
-/** Screen placement of each 3D badge and of the plinth, as the scene first draws them inside `rect`. */
+/** Screen placement of each 3D badge, as the scene first draws them inside `rect`. */
 export function projectScene(rect: DOMRect, count: number) {
   const zoom = sceneZoom(rect.width, rect.height);
   const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
@@ -65,9 +67,5 @@ export function projectScene(rect: DOMRect, count: number) {
     const centre = rotate([position[0] + offset[0], position[1] + offset[1], position[2] + offset[2]], INSTALLATION_ROTATION);
     return { ...toScreen(centre), width: BADGE_SIZE * zoom, height: BADGE_SIZE * zoom, rotations: [...group, ...toCss(rotation), ...toCss(float.rotation)] };
   });
-  const plinth: ScreenPlacement = {
-    ...toScreen(rotate(PLINTH.position, INSTALLATION_ROTATION)),
-    width: PLINTH.radiusBottom * 2 * zoom, height: (PLINTH.height + 0.14) * zoom, rotations: [['Z', -INSTALLATION_ROTATION[2]]],
-  };
-  return { badges, plinth };
+  return badges;
 }

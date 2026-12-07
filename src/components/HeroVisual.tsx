@@ -29,8 +29,6 @@ function StaticBadges({ motion = false }: { motion?: boolean }) {
       const [left, top] = finalBadgePositions[i] ?? ['0%', '0%'];
       journey.to(tile, { left, top, duration: 1, ease: 'none' }, 0);
     });
-    const plinth = badges.current.querySelector('.static-plinth');
-    if (plinth) journey.to(plinth, { y: 18, duration: 1, ease: 'none' }, 0);
     const sync = (event: Event) => journey.progress((event as CustomEvent<number>).detail ?? 0);
     window.addEventListener('portfolio:hero-progress', sync);
     sync(new CustomEvent('portfolio:hero-progress', { detail: 0 }));
@@ -40,9 +38,10 @@ function StaticBadges({ motion = false }: { motion?: boolean }) {
     };
   }, [motion]);
   return <div ref={badges} className={`static-badges${motion ? ' badges-drifting' : ''}`} aria-hidden="true">{featured.map((skill, i) => {
+    // A wide orbit, so the badges frame the portrait instead of covering it.
     const angle = i / featured.length * Math.PI * 2 + 0.2;
-    return <div className="clay-tile-position" key={skill.id} style={{ left: `${37 + Math.cos(angle) * 36}%`, top: `${38 - Math.sin(angle) * 36}%`, transform: `rotate(${Math.sin(i * 3) * 14}deg)` }}><div className="clay-tile" style={{ backgroundColor: skill.color, animationDelay: `${i * -0.8}s` }}><SkillIcon skill={skill} /></div></div>;
-  })}<div className="static-plinth" /></div>;
+    return <div className="clay-tile-position" key={skill.id} style={{ left: `${39 + Math.cos(angle) * 39}%`, top: `${39 - Math.sin(angle) * 39}%`, transform: `rotate(${Math.sin(i * 3) * 14}deg)` }}><div className="clay-tile" style={{ backgroundColor: skill.color, animationDelay: `${i * -0.8}s` }}><SkillIcon skill={skill} /></div></div>;
+  })}</div>;
 }
 
 /**
