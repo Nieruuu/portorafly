@@ -29,6 +29,7 @@ export const certificates: Certificate[] = [
   { ...certificate('bnsp-analis-program', 'Analis Program (Program Analyst)', 'BNSP · LSP Universitas Bina Sarana Informatika', '15 September 2025', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
   { ...certificate('iaii-database-systems-expert', 'Expert Database Systems', 'IAII', '16 Juli 2023', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
   { ...certificate('dicoding-dasar-pemrograman-web', 'Belajar Dasar Pemrograman Web', 'Dicoding', '6 September 2022', 'pdf'), url: 'https://www.dicoding.com/certificates/MEPJE1N8LX3V' },
+  { ...certificate('dicoding-dasar-pemrograman-javascript', 'Belajar Dasar Pemrograman JavaScript', 'Dicoding', '5 Maret 2023', 'pdf'), url: 'https://www.dicoding.com/certificates/07Z6GY3YYXQR' },
   { ...certificate('buildwithangga-uiux-figma', 'UI/UX Design Website Design With Figma', 'BuildWithAngga', '11 Juni 2022', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
   { ...certificate('bnsp-teknik-komputer-jaringan', 'Teknik Komputer dan Jaringan · KKNI Level II', 'BNSP · LSP SMK Negeri 1 Jakarta', '31 Mei 2022', 'pdf'), url: 'https://www.dicoding.com/certificates/92EEDTBE' },
 ];
