@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site } from './content/site';
@@ -14,6 +14,7 @@ import { SkillsWorkbench } from './components/SkillsWorkbench';
 import { AboutSection, ContactSection } from './components/ProfileSections';
 import { NeighborhoodPreview } from './components/NeighborhoodPreview';
 import { SectionRail } from './components/SectionRail';
+import { INTRO_REVEAL_EVENT, IntroLoader, shouldPlayIntro } from './components/IntroLoader';
 import cvUrl from '../assets/CV-Rafly-Sugiarto.pdf?url';
 import './motion.css';
 import './sections.css';
@@ -67,11 +68,22 @@ export default function App() {
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const motion = !reduced;
   const root = useRef<HTMLDivElement>(null);
+  const [introPlaying, setIntroPlaying] = useState(shouldPlayIntro);
+  const introWaiting = useRef(introPlaying);
+  const endIntro = useCallback(() => setIntroPlaying(false), []);
+  useEffect(() => {
+    const revealed = () => { introWaiting.current = false; };
+    window.addEventListener(INTRO_REVEAL_EVENT, revealed);
+    return () => window.removeEventListener(INTRO_REVEAL_EVENT, revealed);
+  }, []);
   useLayoutEffect(() => {
     if (!motion) return;
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.hero-copy > *', { y: 18, opacity: 0, stagger: 0.09, duration: 0.7, ease: 'power2.out' });
+      // While the intro plays, the hero copy waits hidden and comes in as the intro hands over.
+      const heroIn = gsap.from('.hero-copy > *', { y: 18, opacity: 0, stagger: 0.09, duration: 0.7, ease: 'power2.out', paused: introWaiting.current });
+      const playHero = () => heroIn.play();
+      window.addEventListener(INTRO_REVEAL_EVENT, playHero);
       const reveal = (targets: string, trigger: string) => gsap.from(targets, {
         y: 34, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out',
         scrollTrigger: { trigger, start: 'top 78%', once: true },
@@ -99,6 +111,7 @@ export default function App() {
       gsap.from('.contact-stamp', { rotation: -35, scale: 0.8, ease: 'none',
         scrollTrigger: { trigger: '.contact-envelope', start: 'top 95%', end: 'center 55%', scrub: true } });
       gsap.fromTo('.contact-envelope', { rotation: -10, y: 30 }, { rotation: 3, y: -12, ease: 'none', scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
+      return () => window.removeEventListener(INTRO_REVEAL_EVENT, playHero);
     });
     media.add('(min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)', () => {
       const hero = document.querySelector('#hero');
@@ -127,11 +140,8 @@ export default function App() {
     const refresh = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => { cancelAnimationFrame(refresh); media.revert(); };
   }, [motion]);
-  useEffect(() => {
-    document.documentElement.classList.toggle('calm-motion', !motion);
-    return () => document.documentElement.classList.remove('calm-motion');
-  }, [motion]);
   return <div ref={root} className={motion ? 'motion-on' : 'motion-off'}>
+    {introPlaying && <IntroLoader onDone={endIntro} />}
     <a className="skip-link" href="#main">Lewati ke konten</a>
     <header className="site-header"><a className="wordmark" href="#hero" aria-label={`${site.name}, beranda`}>rafly<span className="wordmark-dot">.</span></a>
       <nav className="header-actions" aria-label="Aksi cepat">
@@ -164,7 +174,7 @@ export default function App() {
             <a className="text-link" href={`mailto:${site.email}`}>Kirim email <Arrow diagonal /></a>
           </div>
           <p className="hero-role">{site.role}</p>
-        </div><div className="hero-transition" aria-hidden="true"><span>Tentang</span><span>saya</span><p>Gulir untuk mengenal saya <Arrow /></p></div><HeroVisual motion={motion} />
+        </div><div className="hero-transition" aria-hidden="true"><span>Tentang</span><span>saya</span><p>Gulir untuk mengenal saya <Arrow /></p></div><HeroVisual motion={motion} holdScene={introPlaying} />
         <div className="hero-footer"><span>Pengembangan web / Geospasial / DevOps</span><a href="#about">Kenali Rafly <span aria-hidden="true">↓</span></a></div>
       </section>
       <AboutSection />

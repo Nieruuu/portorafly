@@ -4,6 +4,7 @@ import { skills } from '../content/skills';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { SkillIcon } from './SkillIcon';
 import portrait from '../../assets/rafly-portrait.webp';
+import { INTRO_LANDED_EVENT } from './heroHandoff';
 import './hero-portrait.css';
 const TechScene = lazy(() => import('./TechScene'));
 
@@ -44,13 +45,30 @@ function StaticBadges({ motion = false }: { motion?: boolean }) {
   })}<div className="static-plinth" /></div>;
 }
 
-export function HeroVisual({ motion = true }: { motion?: boolean }) {
+/**
+ * Pauses before the 3D scene starts while the intro runs, so its WebGL setup does not stutter
+ * the hero text coming in: after the intro's badges land on the hero, or after an intro that did not hand over.
+ */
+const SCENE_DELAY_AFTER_LANDING_MS = 450;
+const SCENE_DELAY_AFTER_INTRO_MS = 800;
+
+export function HeroVisual({ motion = true, holdScene = false }: { motion?: boolean; holdScene?: boolean }) {
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const narrow = useMediaQuery('(max-width: 600px)');
   const [failed, setFailed] = useState(false);
   const [visible, setVisible] = useState(false);
   const [supported, setSupported] = useState(false);
+  const [sceneAllowed, setSceneAllowed] = useState(!holdScene);
   const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (sceneAllowed) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const allowAfter = (delay: number) => { clearTimeout(timer); timer = setTimeout(() => setSceneAllowed(true), delay); };
+    if (!holdScene) allowAfter(SCENE_DELAY_AFTER_INTRO_MS);
+    const landed = () => allowAfter(SCENE_DELAY_AFTER_LANDING_MS);
+    window.addEventListener(INTRO_LANDED_EVENT, landed);
+    return () => { clearTimeout(timer); window.removeEventListener(INTRO_LANDED_EVENT, landed); };
+  }, [holdScene, sceneAllowed]);
   useEffect(() => {
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('webgl2');
@@ -60,9 +78,11 @@ export function HeroVisual({ motion = true }: { motion?: boolean }) {
     if (host.current) observer.observe(host.current);
     return () => observer.disconnect();
   }, []);
-  const animated = motion && supported && !reduced && !failed && visible && !narrow;
+  const sceneCapable = motion && supported && !reduced && !failed && !narrow;
+  const animated = sceneCapable && visible && sceneAllowed;
   const fallback = <StaticBadges motion={motion && !reduced && visible} />;
-  return <div className="hero-art" ref={host}>
+  // data-badges tells the intro which badges it is landing on: the 3D scene, or the flat ones.
+  return <div className="hero-art" ref={host} data-badges={sceneCapable ? 'scene' : 'static'}>
     <img className="hero-portrait" src={portrait} alt="Foto Rafly Sugiarto di kawasan perbukitan" />
     <div className="art-caption"><span className="tiny-orbit" /> Teknologi yang saya gunakan</div>
     <div className="scene-shell" role="img" aria-label={`Logo teknologi: ${skills.filter(s => s.featured).map(s => s.name).join(', ')}`}>

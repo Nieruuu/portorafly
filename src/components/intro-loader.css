@@ -1,0 +1,90 @@
+/* Intro: clay badges drop onto the plinth, then travel into the hero. Played once per session. */
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vh, 28px);
+  background-color: #f5f5ef;
+  color: var(--ink);
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+}
+
+.intro-stage {
+  position: relative;
+  width: clamp(240px, 46vmin, 430px);
+  aspect-ratio: 1;
+  will-change: transform;
+}
+
+.intro-plinth {
+  position: absolute;
+  left: 6%;
+  bottom: 4%;
+  width: 88%;
+  height: 16%;
+  border-radius: 50%;
+  background: #e2e3d8;
+  box-shadow: 0 12px 0 #d6d8cb, 0 22px 20px #30352a12;
+}
+
+.intro-slot {
+  position: absolute;
+  width: 23%;
+  aspect-ratio: 1;
+}
+
+.intro-tile {
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  box-shadow: inset 3px 5px 8px #ffffff75, inset -4px -7px 10px #00000018, 8px 14px 18px #30352a13;
+  will-change: transform;
+}
+
+.intro-tile svg {
+  width: 58%;
+  height: 58%;
+  fill: #303733;
+  filter: drop-shadow(1px 2px 0 #ffffff33);
+}
+
+.intro-wordmark {
+  font-family: var(--heading);
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.intro-wordmark > span { display: inline-block; }
+.intro-dot { color: var(--blue); }
+
+.intro-count {
+  position: absolute;
+  right: clamp(24px, 5vw, 64px);
+  bottom: clamp(22px, 5vh, 48px);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--heading);
+  font-size: clamp(28px, 3.6vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.intro-count > span:last-child {
+  font-size: 0.4em;
+  color: var(--muted);
+}

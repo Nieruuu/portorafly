@@ -6,6 +6,7 @@ import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { skills, type Skill } from '../content/skills';
+import { badgeFloat, badgePlacement, BADGE_DEPTH, BADGE_SIZE, INSTALLATION_ROTATION, PLINTH, SCENE_CAMERA_POSITION, SCENE_READY_EVENT, sceneZoom } from './heroHandoff';
 gsap.registerPlugin(ScrollTrigger);
 
 function IdleFrames() {
@@ -32,11 +33,22 @@ function ResponsiveCamera() {
   const { camera, size, invalidate } = useThree();
   useEffect(() => {
     if (camera instanceof OrthographicCamera) {
-      camera.zoom = Math.min(size.width / 5.8, size.height / 6.5);
+      camera.zoom = sceneZoom(size.width, size.height);
       camera.updateProjectionMatrix();
       invalidate();
     }
   }, [camera, size, invalidate]);
+  return null;
+}
+
+/** Tells the page once the first frame is on screen, so the intro can hand its badges over. */
+function FirstFrameSignal() {
+  const sent = useRef(false);
+  useFrame(() => {
+    if (sent.current) return;
+    sent.current = true;
+    requestAnimationFrame(() => window.dispatchEvent(new Event(SCENE_READY_EVENT)));
+  });
   return null;
 }
 
@@ -59,25 +71,19 @@ function ClayBadge({ skill, index, count }: { skill: Skill; index: number; count
     const badge = floating.current;
     if (!badge) return;
     idleTime.current += Math.min(delta, 0.06);
-    const time = idleTime.current;
-    const phase = index * 1.37;
-    badge.position.y = Math.sin(time * 0.72 + phase) * 0.13;
-    badge.position.z = Math.cos(time * 0.46 + phase) * 0.07;
-    badge.rotation.x = Math.sin(time * 0.38 + phase) * 0.11;
-    badge.rotation.y = Math.sin(time * 0.43 + phase) * 0.32;
-    badge.rotation.z = Math.sin(time * 0.56 + phase) * 0.12;
+    const float = badgeFloat(index, idleTime.current);
+    badge.position.set(...float.position);
+    badge.rotation.set(...float.rotation);
   });
   const geometries = useMemo(() => {
     const svg = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${skill.path}" /></svg>`);
     return svg.paths.flatMap(path => SVGLoader.createShapes(path).map(shape => new ExtrudeGeometry(shape, { depth: 0.7, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.12, bevelThickness: 0.12, curveSegments: 8 })));
   }, [skill.path]);
   useEffect(() => () => geometries.forEach(geometry => geometry.dispose()), [geometries]);
-  const angle = (index / count) * Math.PI * 2 + 0.25;
-  const x = Math.cos(angle) * 2.05;
-  const y = Math.sin(angle) * 2.15 + 0.15;
-  return <group position={[x, y, Math.sin(index * 2) * 0.3]} rotation={[0.12, (index % 2 ? -1 : 1) * 0.24, Math.sin(index * 3) * 0.15]}>
+  const placement = badgePlacement(index, count);
+  return <group position={placement.position} rotation={placement.rotation}>
     <group ref={floating}>
-    <RoundedBox args={[1.28, 1.28, 0.43]} radius={0.23} smoothness={4}>
+    <RoundedBox args={[BADGE_SIZE, BADGE_SIZE, BADGE_DEPTH]} radius={0.23} smoothness={4}>
       <meshStandardMaterial color={skill.color} roughness={0.78} metalness={0} />
     </RoundedBox>
     <group position={[-0.43, 0.43, 0.24]} scale={[0.036, -0.036, 0.036]}>
@@ -136,19 +142,20 @@ function Installation() {
     gl.domElement.addEventListener('pointerleave', reset);
     return () => { media.revert(); gsap.killTweensOf(group.rotation); gl.domElement.removeEventListener('pointermove', pointer); gl.domElement.removeEventListener('pointerleave', reset); };
   }, [gl, invalidate, featured.length]);
-  return <group ref={installation} rotation={[0.02, -0.18, -0.08]}>
+  return <group ref={installation} rotation={INSTALLATION_ROTATION}>
     {featured.map((skill, i) => <ClayBadge key={skill.id} skill={skill} index={i} count={featured.length} />)}
-    <mesh position={[0, -2.38, -0.3]}><cylinderGeometry args={[2.15, 2.22, 0.23, 64]} /><meshStandardMaterial color="#dddcd2" roughness={0.95} /></mesh>
+    <mesh position={PLINTH.position}><cylinderGeometry args={[PLINTH.radiusTop, PLINTH.radiusBottom, PLINTH.height, 64]} /><meshStandardMaterial color="#dddcd2" roughness={0.95} /></mesh>
     <mesh position={[0, 0, -0.7]} rotation={[0.15, 0, 0]}><torusGeometry args={[1.8, 0.035, 8, 80]} /><meshStandardMaterial color="#bfc5b7" roughness={0.8} /></mesh>
   </group>;
 }
 
 export default function TechScene({ onFailure }: { onFailure: () => void }) {
-  return <Canvas aria-hidden="true" orthographic camera={{ position: [0, 0.25, 10], zoom: 78 }} dpr={[1, 1.5]} frameloop="demand"
+  // `flat` turns tone mapping off: the default ACES curve washed the clay colours out compared with the flat badges.
+  return <Canvas aria-hidden="true" flat orthographic camera={{ position: SCENE_CAMERA_POSITION, zoom: 78 }} dpr={[1, 1.5]} frameloop="demand"
     gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}>
-    <ambientLight intensity={1.6} />
-    <directionalLight position={[-3, 6, 6]} intensity={3.2} />
-    <directionalLight position={[4, -1, 2]} intensity={0.65} color="#e7edff" />
-    <ContextLossGuard onFailure={onFailure} /><ResponsiveCamera /><IdleFrames /><Installation />
+    <ambientLight intensity={1.35} />
+    <directionalLight position={[-3, 6, 6]} intensity={2.7} />
+    <directionalLight position={[4, -1, 2]} intensity={0.55} color="#e7edff" />
+    <ContextLossGuard onFailure={onFailure} /><FirstFrameSignal /><ResponsiveCamera /><IdleFrames /><Installation />
   </Canvas>;
 }
