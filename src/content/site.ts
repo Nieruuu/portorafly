@@ -11,7 +11,7 @@ export const site = {
   skillsHeading: ['Tools dan framework yang', 'saya gunakan'],
   aboutHeading: ['Tentang saya'],
   focusAreas: ['Aplikasi web', 'Peta interaktif', 'Otomatisasi deployment'],
-  email: 'rafly23yoi@gmail.com',
+  email: 'rafly_sugiarto32@outlook.com',
   links: [
     {
       label: 'LinkedIn', url: 'https://linkedin.com/in/rafly-sugiarto',

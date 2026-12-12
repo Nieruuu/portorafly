@@ -20,7 +20,7 @@ I'm interested in software engineering and DevOps, and in how thoughtful enginee
 
 [![GitHub](https://img.shields.io/badge/GitHub-Nieruuu-181717?style=for-the-badge&logo=github)](https://github.com/Nieruuu)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Rafly%20Sugiarto-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/rafly-sugiarto)
-[![Email](https://img.shields.io/badge/Email-Get%20in%20touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rafly23yoi@gmail.com)
+[![Email](https://img.shields.io/badge/Email-Get%20in%20touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rafly_sugiarto32@outlook.com)
 
 </div>
 
@@ -104,7 +104,7 @@ A few areas I enjoy working on:
 
 I'm open to conversations about **software engineering, DevOps, projects, and collaboration**.
 
-- ✉️ [rafly23yoi@gmail.com](mailto:rafly23yoi@gmail.com)
+- ✉️ [rafly_sugiarto32@outlook.com](mailto:rafly_sugiarto32@outlook.com)
 - 💼 [LinkedIn](https://linkedin.com/in/rafly-sugiarto)
 - 🧑‍💻 [GitHub](https://github.com/Nieruuu)
 
