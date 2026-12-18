@@ -21,6 +21,7 @@ const certificate = (id: string, title: string, issuer: string, date: string, ex
 // Isi properti `url` dengan URL halaman/verifikasi sertifikat saat sudah siap.
 // Selama kosong, tombol akan membuka berkas sertifikat lokal di atas.
 export const certificates: Certificate[] = [
+  { ...certificate('dicoding-implementasi-ci-cd', 'Belajar Implementasi CI/CD', 'Dicoding', '18 Desember 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/07Z6Q7L3RZQR' },
   { ...certificate('wpu-belajar-laravel', 'Belajar Laravel', 'WPU Course', '29 Oktober 2026', 'jpg'), url: 'https://learn.wpucourse.id/certificate/92EEDTBE' },
   { ...certificate('dicoding-linux-system-administrator', 'Menjadi Linux System Administrator', 'Dicoding', '26 November 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/GRX5035QRZ0M' },
   { ...certificate('dicoding-jaringan-komputer-pemula', 'Belajar Jaringan Komputer untuk Pemula', 'Dicoding', '13 November 2026', 'pdf'), url: 'https://www.dicoding.com/certificates/RVZKMWOMNXD5' },
